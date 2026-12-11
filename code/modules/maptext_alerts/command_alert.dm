@@ -24,10 +24,14 @@
 
 /datum/action/innate/message_squad/can_use_action()
 	. = ..()
+	return TRUE // /REMOVE USED FOR TESTING
 	if(!.)
 		return
 
 	if(owner.is_mob_incapacitated())
+		return FALSE
+
+	if(owner.resting)
 		return FALSE
 
 	if(!(HAS_TRAIT(owner, TRAIT_LEADERSHIP)))
@@ -180,7 +184,7 @@ GLOBAL_LIST_INIT(ROLES_GLOBAL_FACTION_MESSAGE_EXCEPTION, list(JOB_WO_CO, JOB_WO_
 		return //dead or timer or whatever
 	if(check_again_for_cmd_headset)
 		var/command_channel_found = FALSE
-		for(var/obj/item/device/radio/headset/headset_check in owner.contents)
+		for(var/obj/item/device/radio/headset/headset_check in list(human_owner.wear_l_ear, human_owner.wear_r_ear))
 			for(var/channel in headset_check.channels)
 				if(findtext(channel, "command")) //it works
 					command_channel_found = TRUE
@@ -198,7 +202,8 @@ GLOBAL_LIST_INIT(ROLES_GLOBAL_FACTION_MESSAGE_EXCEPTION, list(JOB_WO_CO, JOB_WO_
 			var/mob_text = text
 			if(!is_mainship_level(mob_receiver.z))
 				if(SSradio.faction_coms_clarity[human_owner] < 100)
-					text = stars(text, SSradio.faction_coms_clarity[human_owner])
+					mob_text = stars(text, SSradio.faction_coms_clarity[human_owner])
+			mob_text = "<span style='text-shadow: 0 0 8px #cfcfcf;'>[mob_text]</span>"
 			mob_receiver.play_screen_text("<span class='langchat' style=font-size:24pt;text-align:left valign='top'><u>[uppertext(announcement_title)]:</u></span><br>" + mob_text, new /atom/movable/screen/text/screen_text/picture/potrait_custom_mugshot(null, null, owner), override_color)
 	notify_ghosts(header = "HUD Message", message = "[human_owner] has given a HUD announcement", source = human_owner, action = NOTIFY_HUMAN_HUD_ORDER, announcement_title = text, portrait_owner = human_owner, override_color_portrait = override_color)
 

@@ -86,7 +86,7 @@
 	image_to_play = "custom"
 	screen_loc = "LEFT,TOP-3"
 	maptext_width = 400
-	image_to_play_offset_y = 0
+	image_to_play_offset_y = -2
 	maptext_y = 0
 	letters_per_update = 2
 
@@ -105,7 +105,7 @@
 	else
 		mugshot.appearance = mugshottee.appearance
 	mugshot.pixel_x = image_to_play_offset_x + 17
-	mugshot.pixel_y = image_to_play_offset_y - 1 //scale shittery meant this didn't line up exactly without the -1
+	mugshot.pixel_y = image_to_play_offset_y //scale shittery meant this didn't line up exactly without the 2
 	mugshot.layer = layer+0.1
 	mugshot.plane = plane
 	var/matrix/matrix_copy = new
